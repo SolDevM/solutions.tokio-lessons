@@ -1,0 +1,29 @@
+[package]
+name = "tokio-lessons"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.102"
+chrono = "0.4.44"
+clap = { version = "4.6.10", features = ["derive"] }
+rand = "0.10.0"
+reqwest = "0.13.2"
+tokio = { version = "1.49.0", features = ["full", "test-util"] }
+tokio-util = { version = "0.7.18", features = ["full"] }
+
+[[bin]]
+name = "concurrent_web_fetcher"
+path = "src/concurrent_web_fetcher.rs"
+
+[[bin]]
+name = "rate_limit_sched"
+path = "src/rate_limit_scheduler.rs"
+
+[[bin]]
+name = "tcp_chat_server"
+path = "src/tcp_chat_server.rs"
+
+[[bin]]
+name = "graceful_tcp_chat_server"
+path = "src/graceful_tcp_chat_server.rs"
