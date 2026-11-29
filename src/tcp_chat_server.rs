@@ -49,7 +49,7 @@ use tokio::{
     io::{AsyncBufReadExt, AsyncWriteExt, BufReader},
     net::{TcpListener, TcpStream},
     select,
-    sync::broadcast::{Receiver, Sender, channel},
+    sync::broadcast::{Sender, channel},
 };
 
 const IP_ADDRESS: &str = "127.0.0.1";
@@ -110,13 +110,13 @@ impl Server {
             let conn_reader = BufReader::new(conn_rx);
             let mut from_conn = conn_reader.lines();
 
-            let content_msg = format!("{} has joined the chat\n", &username);
+            let content_msg = format!("{} has joined the chat\n", username);
             let msg = Message{
                 sender: username.clone(),
                 content: content_msg
             };
             if let Err(e) = broadcast_tx.send(msg) {
-                eprintln!("{} failed to broadcast msg, err: {e}", &username);
+                eprintln!("{} failed to broadcast msg, err: {e}", username);
             }
 
             let mut handle_chan_recv = async |recv_res: Result<Message, tokio::sync::broadcast::error::RecvError>| {
@@ -126,11 +126,11 @@ impl Server {
                         {
                             let msg_str = format!("{}: {}", msg.sender, msg.content);
                             if let Err(e) = conn_tx.write_all(msg_str.as_bytes()).await {
-                                eprintln!("{} conn-tx failed for msg {}, err: {e}", &username, msg_str);
+                                eprintln!("{} conn-tx failed for msg {}, err: {e}", username, msg_str);
                             }
                         }
                     },
-                    Err(e) => { eprintln!("{}: broadcast-rx err: {e}", &username); },
+                    Err(e) => { eprintln!("{}: broadcast-rx err: {e}", username); },
                 }
             };
 
@@ -142,10 +142,10 @@ impl Server {
                             Ok(None) => {
                                 let msg = Message{
                                     sender: username.clone(),
-                                    content: format!("{} has left the chat\n", &username),
+                                    content: format!("{} has left the chat\n", username),
                                 };
                                 if let Err(e) = broadcast_tx.send(msg) {
-                                    eprintln!("{} failed to broadcast close msg, err: {e}", &username);
+                                    eprintln!("{} failed to broadcast close msg, err: {e}", username);
                                 }
                                 break;
                             },
@@ -155,10 +155,10 @@ impl Server {
                                     content: format!("{msg}\n"), 
                                 };
                                 if let Err(e) = broadcast_tx.send(msg) {
-                                    eprintln!("{} failed to broadcast msg, err: {e}", &username);
+                                    eprintln!("{} failed to broadcast msg, err: {e}", username);
                                 }
                             },
-                            Err(e) => { eprintln!("{} failed to receive from client conn, err: {e}", &username); },
+                            Err(e) => { eprintln!("{} failed to receive from client conn, err: {e}", username); },
                         }
                     }
                 }

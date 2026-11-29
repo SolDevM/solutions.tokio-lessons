@@ -78,7 +78,7 @@ async fn fetch(url: String, sender: mpsc::Sender<FetchResult>) {
     let start = Instant::now();
     let response = reqwest::get(&url).await.
         map_or_else(
-            |err| Err(err),
+            Err,
             |rsp| Ok(rsp.status())
         );
     let _ = sender.send(FetchResult {
