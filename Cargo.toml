@@ -27,3 +27,11 @@ path = "src/tcp_chat_server.rs"
 [[bin]]
 name = "graceful_tcp_chat_server"
 path = "src/graceful_tcp_chat_server.rs"
+
+[[bin]]
+name = "prod_cons_pipeline"
+path = "src/prod_cons_pipeline.rs"
+
+[[bin]]
+name = "retryer"
+path = "src/retryer.rs"
