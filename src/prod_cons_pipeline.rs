@@ -89,10 +89,10 @@ struct Event {
 
 // Processed event
 struct Job {
-    timestamp: DateTime<Local>,
+    _timestamp: DateTime<Local>,
     level: LogLevel,
     worker: u8,
-    message: String,
+    _message: String,
 }
 
 struct Producer {
@@ -192,10 +192,10 @@ impl Processor {
                 None => { break; } // Sender channel is closed and no pending events.
                 Some(ev) => {
                     if let Err(e) = out_chan.send(Job {
-                        timestamp: ev.timestamp,
+                        _timestamp: ev.timestamp,
                         level: ev.level,
                         worker: worker_id,
-                        message: ev.event.clone(),
+                        _message: ev.event.clone(),
                     }).await {
                         eprintln!("[Worker# {}: failed to send job {}, err: {}",
                             worker_id,  ev.event, e);

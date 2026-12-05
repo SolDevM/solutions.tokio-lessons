@@ -35,3 +35,7 @@ path = "src/prod_cons_pipeline.rs"
 [[bin]]
 name = "retryer"
 path = "src/retryer.rs"
+
+[[bin]]
+name = "conn_pool"
+path = "src/conn_pool.rs"
